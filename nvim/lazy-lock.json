@@ -13,11 +13,11 @@
   },
   "fzf-lua": {
     "branch": "main",
-    "commit": "a8312697c30b4d3b110fa3dc56e3699107aed9a0"
+    "commit": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198"
   },
   "gitsigns.nvim": {
     "branch": "main",
-    "commit": "c0862d382a35b7b45757d8d151a6a634c09bf3ce"
+    "commit": "ea38d317af34f8ffcfbaf0f0dcc1471736661a4c"
   },
   "hlargs.nvim": {
     "branch": "main",
@@ -85,7 +85,7 @@
   },
   "nvim-treesitter": {
     "branch": "main",
-    "commit": "37e52c733ada9d8d544d53a763140ef1ba404353"
+    "commit": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b"
   },
   "nvim-treesitter-context": {
     "branch": "master",
@@ -145,6 +145,6 @@
   },
   "vimtex": {
     "branch": "master",
-    "commit": "822ccb73995e3580a199d7551506509124fd598b"
+    "commit": "90cd6619728df9f6161e5691ac247f0fe3437462"
   }
 }

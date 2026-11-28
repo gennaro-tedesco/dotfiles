@@ -84,3 +84,8 @@ k9s:
 
 claude:
 	cp -r claude/. ${HOME}/.claude
+
+opencode:
+	rm -rf ${XDG_CONFIG_HOME}/opencode
+	mkdir -p ${XDG_CONFIG_HOME}/opencode
+	cp -r opencode/. ${XDG_CONFIG_HOME}/opencode
