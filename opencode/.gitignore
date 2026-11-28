@@ -1,0 +1,8 @@
+node_modules
+package.json
+package-lock.json
+!local-plugins/codex-limits/package.json
+!local-plugins/codex-limits/package-lock.json
+bun.lock
+.gitignore
+!.gitignore
