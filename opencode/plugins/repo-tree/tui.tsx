@@ -6,8 +6,7 @@ import { promisify } from "node:util"
 import { createEffect, createResource, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Plugin, usePlugin } from "@opencode/plugin/tui"
-import { generateSyntax, type ResolvedTheme } from "@opencode/theme/tui"
-import { pathToFiletype, type RGBA, type SyntaxStyle } from "@opentui/core"
+import { pathToFiletype, type RGBA, SyntaxStyle } from "@opentui/core"
 
 type Entry = { name: string; path: string; dir: boolean }
 type Row = { entry: Entry; prefix: string }
@@ -59,7 +58,8 @@ async function load(path: string): Promise<{ text?: string; note?: string }> {
   return { text: buffer.toString("utf8") }
 }
 
-type SyntaxKey = keyof ResolvedTheme["syntax"]
+type Theme = ReturnType<typeof usePlugin>["theme"]
+type SyntaxKey = keyof Theme["syntax"]
 
 type FileIcon = { char: string; token: SyntaxKey }
 
@@ -119,7 +119,7 @@ function lookup(name: string): FileIcon | undefined {
   return NAME_ICONS[lower] ?? FILE_ICONS[lower.split(".").pop() ?? ""]
 }
 
-function icon(theme: ResolvedTheme, entry: Entry, open: boolean): { char: string; color: RGBA } {
+function icon(theme: Theme, entry: Entry, open: boolean): { char: string; color: RGBA } {
   if (entry.dir) return { char: open ? "" : "", color: theme.syntax.function }
   const match = lookup(entry.name)
   return match ? { char: match.char, color: theme.syntax[match.token] } : { char: "", color: theme.text.muted }
@@ -364,7 +364,21 @@ export default Plugin.define({
   id: "repo-tree",
   setup(context) {
     const root = context.location?.directory ?? context.data.location.default().directory
-    const style = generateSyntax(context.theme, context.renderer.nativeScene)
+    const style = SyntaxStyle.fromStyles(
+      {
+        default: { fg: context.theme.text.base },
+        comment: { fg: context.theme.syntax.comment, italic: true },
+        string: { fg: context.theme.syntax.string },
+        number: { fg: context.theme.syntax.number },
+        keyword: { fg: context.theme.syntax.keyword, italic: true },
+        operator: { fg: context.theme.syntax.operator },
+        variable: { fg: context.theme.syntax.variable },
+        function: { fg: context.theme.syntax.function },
+        type: { fg: context.theme.syntax.type },
+        punctuation: { fg: context.theme.syntax.punctuation },
+      },
+      context.renderer.nativeScene,
+    )
     const stopSidebar = context.ui.slot({
       append: "sidebar.content",
       render: () => <Sidebar root={root} />,
