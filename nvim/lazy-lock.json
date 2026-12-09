@@ -19,6 +19,10 @@
     "branch": "main",
     "commit": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3"
   },
+  "hererocks": {
+    "branch": "master",
+    "commit": "ec31d070ae0076415c0175a2006b29496494d37a"
+  },
   "hlargs.nvim": {
     "branch": "main",
     "commit": "05f3d1789642d5e1807121c05c42a5e883ba46d3"

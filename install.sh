@@ -8,61 +8,75 @@ brew tap anomalyco/tap
 brew tap asmvik/formulae
 brew tap homebrew-zathura/zathura
 
-brew install \
-	asmvik/formulae/skhd \
-	asmvik/formulae/yabai \
-	bash-language-server \
-	bat \
-	coreutils \
-	duf \
-	eza \
-	fd \
-	fzf \
-	gh \
-	git-delta \
-	glow \
-	gnu-sed \
-	go \
-	goimports \
-	gping \
-	gron \
-	gum \
-	insect \
-	jq \
-	latexindent \
-	lazydocker \
-	lazygit \
-	lua-language-server \
-	luacheck \
-	macchina \
-	marksman \
-	mdformat \
-	navi \
-	ncdu \
-	node \
-	opencode-v2 \
-	prettier \
-	ripgrep \
-	rtk \
-	scc \
-	shellcheck \
-	shfmt \
-	stylua \
-	taplo \
-	texlab \
-	uv \
-	vivid \
-	zathura \
-	zathura-pdf-poppler \
-	zellij \
-	zenith \
+formulae=(
+	asmvik/formulae/skhd
+	asmvik/formulae/yabai
+	bash-language-server
+	bat
+	coreutils
+	duf
+	eza
+	fd
+	fzf
+	gh
+	git-delta
+	glow
+	gnu-sed
+	go
+	goimports
+	gping
+	gron
+	gum
+	numbat
+	jq
+	latexindent
+	lazydocker
+	lazygit
+	lua-language-server
+	luacheck
+	macchina
+	marksman
+	mdformat
+	navi
+	ncdu
+	node
+	opencode-v2
+	prettier
+	ripgrep
+	rtk
+	scc
+	shellcheck
+	shfmt
+	stylua
+	taplo
+	texlab
+	uv
+	vivid
+	zathura
+	zathura-pdf-poppler
+	zellij
+	zenith
 	zoxide
+)
 
-brew install --cask \
-	docker \
-	font-fira-code-nerd-font \
-	font-museo \
+for formula in "${formulae[@]}"; do
+	if ! brew install "$formula"; then
+		printf 'Failed to install formula: %s\n' "$formula" >&2
+	fi
+done
+
+casks=(
+	docker
+	font-fira-code-nerd-font
+	font-museo
 	wezterm
+)
+
+for cask in "${casks[@]}"; do
+	if ! brew install --cask "$cask"; then
+		printf 'Failed to install cask: %s\n' "$cask" >&2
+	fi
+done
 
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
