@@ -13,7 +13,6 @@ config = {
 	enable_scroll_bar = true,
 	cursor_blink_rate = 400,
 	disable_default_key_bindings = true,
-	send_composed_key_when_left_alt_is_pressed = true,
 
 	--- appearance
 	font_size = 20,
@@ -121,8 +120,15 @@ config = {
 			action = act.CompleteSelection("ClipboardAndPrimarySelection"),
 		},
 		{
+			event = { Down = { streak = 1, button = "Left" } },
+			mods = "CTRL",
+			mouse_reporting = true,
+			action = act.Nop,
+		},
+		{
 			event = { Up = { streak = 1, button = "Left" } },
 			mods = "CTRL",
+			mouse_reporting = true,
 			action = act.OpenLinkAtMouseCursor,
 		},
 	},

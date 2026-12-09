@@ -9,15 +9,15 @@
   },
   "conform.nvim": {
     "branch": "master",
-    "commit": "016802de402556da54c36bd7359b441266b01cdd"
+    "commit": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82"
   },
   "fzf-lua": {
     "branch": "main",
-    "commit": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198"
+    "commit": "a5af21be006e596d144c7eb5ec85df832b994604"
   },
   "gitsigns.nvim": {
     "branch": "main",
-    "commit": "ea38d317af34f8ffcfbaf0f0dcc1471736661a4c"
+    "commit": "68ba77c0a12f4b9527fa74fb6be9a34358a88bf3"
   },
   "hlargs.nvim": {
     "branch": "main",
@@ -85,11 +85,11 @@
   },
   "nvim-treesitter": {
     "branch": "main",
-    "commit": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b"
+    "commit": "d3b72927d068ca6d30a7e2abf2eea660a14414a9"
   },
   "nvim-treesitter-context": {
     "branch": "master",
-    "commit": "8decd73460d26ef0a0befb745d022dd1fc2c38b8"
+    "commit": "67f432e59ebddc2a65535b81750cb68e73d11e01"
   },
   "nvim-treesitter-textobjects": {
     "branch": "main",
@@ -105,11 +105,11 @@
   },
   "quicker.nvim": {
     "branch": "master",
-    "commit": "4a6883cb13fe097a20a046eb55f6dffd239276e3"
+    "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69"
   },
   "render-markdown.nvim": {
     "branch": "main",
-    "commit": "a67f826164c38c836fc6060f32b275c4c43317a7"
+    "commit": "d0eec75532054052517b493f70d9e804fb40a35c"
   },
   "sidekick.nvim": {
     "branch": "main",
@@ -145,6 +145,6 @@
   },
   "vimtex": {
     "branch": "master",
-    "commit": "90cd6619728df9f6161e5691ac247f0fe3437462"
+    "commit": "8787e6d030e9aee63dbe8b445862358a93b421bb"
   }
 }
