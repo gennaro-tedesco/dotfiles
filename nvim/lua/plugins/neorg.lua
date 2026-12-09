@@ -9,7 +9,6 @@ M.opts = {
 				workspaces = {
 					notes = "~/notes",
 				},
-				default_workspace = "notes",
 			},
 		},
 		["core.highlights"] = {

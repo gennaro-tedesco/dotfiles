@@ -27,7 +27,7 @@ formulae=(
 	gping
 	gron
 	gum
-	insect
+	numbat
 	jq
 	latexindent
 	lazydocker
