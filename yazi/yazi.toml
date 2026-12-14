@@ -1,4 +1,4 @@
-[manager]
+[mgr]
 ratio = [0, 1, 1]
 sort_by = "natural"
 sort_sensitive = false
@@ -13,30 +13,30 @@ mouse_events = ["click", "scroll"]
 title_format = "Yazi: {cwd}"
 
 [opener]
-edit = [{ run = '$EDITOR "$@"', desc = "nvim", block = true, for = "unix" }]
-vd = [{ run = 'vd "$0"', desc = "visidata", block = true, for = "unix" }]
+edit = [{ run = '$EDITOR %s', desc = "nvim", block = true, for = "unix" }]
+vd = [{ run = 'vd %s', desc = "visidata", block = true, for = "unix" }]
 jq = [
-  { run = 'jq "." -C "$0" | less -R', desc = "jq", block = true, for = "unix" },
+  { run = 'jq "." -C %s | less -R', desc = "jq", block = true, for = "unix" },
 ]
 du = [
-  { run = 'ncdu --show-percent --hide-graph --show-itemcount --color dark "$0"', desc = "du", block = true, for = "unix" },
+  { run = 'ncdu --show-percent --hide-graph --show-itemcount --color dark %s', desc = "du", block = true, for = "unix" },
 ]
 zathura = [
-  { run = 'zathura "$@"', desc = "zathura", block = true, for = "unix" },
+  { run = 'zathura %s', desc = "zathura", block = true, for = "unix" },
 ]
 preview = [
-  { run = 'open -a Preview "$@"', desc = "preview", block = true, for = "unix" },
+  { run = 'open -a Preview %s', desc = "preview", block = true, for = "unix" },
 ]
 [open]
 rules = [
-  { name = "*/", use = [
+  { url = "*/", use = [
     "du",
   ] },
-  { name = "*.csv", use = [
+  { url = "*.csv", use = [
     "edit",
     "vd",
   ] },
-  { name = "*.json*", use = [
+  { url = "*.json*", use = [
     "edit",
     "jq",
   ] },
@@ -90,8 +90,8 @@ open_title = " 👀 "
 
 [plugin]
 prepend_previewers = [
-  { name = "*.md", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },
-  { name = "*.csv", run = 'piper -- xan view "$1"' },
+  { url = "*.md", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },
+  { url = "*.csv", run = 'piper -- xan view "$1"' },
   { mime = "text/*", run = 'piper -- bat -p --color=always "$1"' },
-  { name = "*/", run = 'piper -- eza -TL=1 --icons=always --color=always --sort=extension "$1"' },
+  { url = "*/", run = 'piper -- eza -TL=1 --icons=always --color=always --sort=extension "$1"' },
 ]
