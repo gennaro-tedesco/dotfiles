@@ -89,8 +89,7 @@ bob use nightly
 
 cargo install tree-sitter-cli
 cargo install xan
-cargo install yazi-fm@25.5.31
-cargo install yazi-cli@25.5.31
+cargo install --force yazi-build
 
 uv tool install basedpyright
 uv tool install black
