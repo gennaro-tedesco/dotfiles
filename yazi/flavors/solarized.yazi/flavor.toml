@@ -1,10 +1,6 @@
 [mgr]
 cwd = { fg = "#268bd3", bg = "#002c38", italic = false }
 
-# Hovered
-hovered = { bg = "#002c38" }
-preview_hovered = { bg = "#002c38" }
-
 # Find
 find_keyword = { fg = "#002c38", bg = "#c94c16", bold = true }
 find_position = { fg = "#46acf5", bg = "#664c00", bold = true }
@@ -15,11 +11,6 @@ marker_cut = { fg = "#db302d", bg = "#db302d" }
 marker_marked = { fg = "#6d71c4", bg = "#6d71c4" }
 marker_selected = { fg = "#6d71c4", bg = "#6d71c4" }
 
-# Tab
-tab_active = { fg = "#839395", bg = "#002c38" }
-tab_inactive = { fg = "#576d74", bg = "#001419" }
-tab_width = 1
-
 # Count
 count_copied = { bg = "#c94c16" }
 count_cut = { bg = "#f55350" }
@@ -28,6 +19,15 @@ count_selected = { bg = "#6d71c4" }
 # Border
 border_symbol = "│"
 border_style = { fg = "#596f75" }
+
+[indicator]
+parent = {}
+current = { bg = "#002c38" }
+preview = { bg = "#002c38" }
+
+[tabs]
+active = { fg = "#839395", bg = "#002c38" }
+inactive = { fg = "#576d74", bg = "#001419" }
 
 [mode]
 normal_main = { fg = "#001014", bg = "#268bd3", bold = true }
@@ -40,9 +40,7 @@ unset_main = { fg = "#001014", bg = "#6d71c4", bold = true }
 unset_alt = { fg = "#6d71c4", bg = "#002831" }
 
 [status]
-separator_open = ""
-separator_close = ""
-separator_style = { fg = "#576d74", bg = "#576d74" }
+overall = {}
 
 # Progress
 progress_label = { fg = "#9eabac", bold = true }
@@ -61,31 +59,28 @@ border = { fg = "#596f75" }
 active = { fg = "#839395", bg = "#002c38" }
 inactive = { fg = "#839395" }
 
-# Input
 [input]
 border = { fg = "#596f75" }
 title = { fg = "#46acf5" }
 value = { fg = "#9eabac" }
 selected = { bg = "#1a6397" }
 
-# Completion
-[completion]
+[cmp]
 border = { fg = "#596f75" }
 active = { fg = "#839395", bg = "#1a6397" }
 inactive = { fg = "#839395" }
 
-icon_file = ""
-icon_folder = ""
-icon_command = ""
+icon_file = ""
+icon_folder = ""
+icon_command = ""
 
-# Tasks
 [tasks]
 border = { fg = "#596f75" }
 title = { fg = "#596f75" }
 hovered = { fg = "#839395", bg = "#1a6397" }
 
-# Which
 [which]
+border = { fg = "#596f75" }
 cols = 2
 mask = { bg = "#002c38" }
 cand = { fg = "#29a298" }
@@ -94,40 +89,35 @@ desc = { fg = "#d23681" }
 separator = " ➜ "
 separator_style = { fg = "#576d74" }
 
-# Confirm
 [confirm]
 title = { fg = "#596f75" }
 border = { fg = "#596f75" }
-content = {}
+body = {}
 list = {}
 btn_yes = {}
 btn_no = {}
 btn_labels = ["  [y]es  ", "  (n)o  "]
 
-# Spot
 [spot]
 border = { fg = "#596f75" }
 title = { fg = "#596f75" }
 
-# Notify
 [notify]
 title_info = { fg = "#268bd3" }
 title_warn = { fg = "#b28500" }
 title_error = { fg = "#db302d" }
 
-icon_error = ""
-icon_warn = ""
-icon_info = ""
+icon_error = ""
+icon_warn = ""
+icon_info = ""
 
-# Help
 [help]
-on = { fg = "#849900" }
-run = { fg = "#d23681" }
+border = { fg = "#596f75" }
+chord = { fg = "#849900" }
+action = { fg = "#d23681" }
 hovered = { bg = "#002c38" }
-footer = { fg = "#839395", bg = "#001419" }
 
 [filetype]
-
 rules = [
   # Images
   { mime = "image/*", fg = "#b28500" },
@@ -142,13 +132,10 @@ rules = [
   # Documents
   { mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#29a298" },
 
-  # Empty files
-  # { mime = "inode/x-empty", fg = "#db302d" },
-
   # Special files
-  { name = "*", is = "orphan", bg = "#db302d" },
-  { name = "*", is = "exec", fg = "#849900" },
+  { url = "*", is = "orphan", bg = "#db302d" },
+  { url = "*", is = "exec", fg = "#849900" },
 
   # Fallback
-  { name = "*/", fg = "#268bd3" },
+  { url = "*/", fg = "#268bd3" },
 ]
