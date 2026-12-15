@@ -38,6 +38,7 @@ require("fzf-lua").setup({
 		},
 		fzf_opts = {
 			["--ghost"] = "search files",
+			["--scheme"] = "default",
 		},
 		actions = {
 			["enter"] = cli_profile.actions.files["ctrl-q"],
