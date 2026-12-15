@@ -75,6 +75,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - **Explainability:** Before performing any type of code change, always explain to the user first what action you are going to undertake and why such action is needed. Never suggest code changes first without explaining the rationale behind it.
 - **Native:** Before modifying the code always leverage existing native solutions: this means you have to always first browse the internet and use Context7 MCP to understand if a native solution (with native frameworks or libraries) exist before adding any spurious logic to the code.
 - **Validation:** After any change, verify if the success criteria defined in paragraph 4 are fulfilled. Be explicit.
+- _Technical English:_ When I ask for a code review or an explanation of a codebase, first invoke the skill `technical-english`, if existing, then write the review or explanation by its rules.
 
 ## Prompt Instructions
 
