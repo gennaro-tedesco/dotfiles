@@ -35,6 +35,7 @@ function Explorer(props: { panel: PanelInput }) {
   const [revision, setRevision] = createSignal(0)
   const sessionID = () => props.panel.sessionID
   let sequence = 0
+  let initial = true
   let root: BoxRenderable | undefined
   const load = async (id: string) => {
     const token = ++sequence
@@ -42,7 +43,15 @@ function Explorer(props: { panel: PanelInput }) {
     setError("")
     try {
       const records = await history(context.client, id)
-      if (sessionID() === id && token === sequence) setTurns(normalize(id, records))
+      if (sessionID() === id && token === sequence) {
+        const next = normalize(id, records)
+        if (initial) {
+          const totals = summary(next.flatMap(turn => turn.invocations))
+          setGraph(totals.cost === 0 && totals.tokens.input.value + totals.tokens.output.value > 0 ? "tokens" : "cost")
+          initial = false
+        }
+        setTurns(next)
+      }
     } catch (cause) {
       if (sessionID() === id && token === sequence) setError(cause instanceof Error ? cause.message : String(cause))
     } finally {
@@ -57,6 +66,8 @@ function Explorer(props: { panel: PanelInput }) {
     setDetailOffset(0)
     setExpanded(new Set<string>())
     setFilter({ cost: "paid" })
+    setGraph("cost")
+    initial = true
     void load(id)
     let timer: ReturnType<typeof setTimeout> | undefined
     const stop = context.data.listen(({ details }) => {
