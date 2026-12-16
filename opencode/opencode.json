@@ -1,5 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "diffs": {
+    "source": "working"
+  },
   "permissions": [
     {
       "action": "skill",
