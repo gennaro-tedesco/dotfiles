@@ -1,16 +1,6 @@
 ---
-name: ui
-description: >-
-  Rules for any UI/UX work - building, changing, fixing or styling a frontend,
-  component, page, layout, button, tab, panel, form, modal, menu, theme or CSS.
-  Enforces symmetric and consistent layouts, reuse of existing elements, no
-  hardcoded values (design tokens / variables only), and overflow-free text and
-  elements, and shows a small ASCII sketch of the UI. Use this skill whenever
-  the user asks for UI or UX features, frontend development, visual or layout
-  changes, or UI bug fixes, even if they don't say "UI" explicitly (e.g. "add
-  a settings tab", "the label is cut off", "make the cards look nicer").
-compatibility: opencode
----
+
+## name: ui description: >- Rules for any UI/UX work - building, changing, fixing or styling a frontend, component, page, layout, button, tab, panel, form, modal, menu, theme or CSS. Enforces symmetric and consistent layouts, reuse of existing elements, no hardcoded values (design tokens / variables only), and overflow-free text and elements, and shows a small ASCII sketch of the UI. Use this skill whenever the user asks for UI or UX features, frontend development, visual or layout changes, or UI bug fixes, even if they don't say "UI" explicitly (e.g. "add a settings tab", "the label is cut off", "make the cards look nicer"). compatibility: opencode
 
 # UI
 
