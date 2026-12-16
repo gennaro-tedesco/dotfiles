@@ -1,17 +1,17 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "63f9650"
-hash = "3996fc74044bc44144b323686f887e1"
+rev = "8fcb469"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "63f9650"
-hash = "a7ab702e1ef0c097defbc976ed34c186"
+rev = "8fcb469"
+hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:piper"
-rev = "63f9650"
-hash = "2bdc137505b8d9a0cc867a57d0e99b01"
+rev = "8fcb469"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
 
 [flavor]
 deps = []
